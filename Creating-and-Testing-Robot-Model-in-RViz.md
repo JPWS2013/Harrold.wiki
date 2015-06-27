@@ -9,8 +9,8 @@ _Be sure to have urdf package installed already; If not installed, install using
 `sudo apt-get install liburdfdom-tools`_
 
 1. Create a package with dependency on urdf parser:
-` $ cd ~/catkin_ws/src
-  $ catkin_create_pkg testbot_description urdf
+` $ cd ~/catkin_ws/src  
+  $ catkin_create_pkg testbot_description urdf  
   $ cd testbot_description`
 
 2. In the package, create a urdf folder as well as an src folder
