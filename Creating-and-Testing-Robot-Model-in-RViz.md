@@ -33,3 +33,27 @@ _Be sure to have urdf package installed already; If not installed, install using
 `catkin_make`  
 `./devel/lib/robot_description/parser /src/robot_description/urdf/my_robot.urdf (for example)`  
 `#general form: .<path>/parser <path>my_robot.urdf`
+
+**To view the model in rviz**
+
+1. Back up to the top level of the harrold_description package
+
+2. In parallel with the urdf folder, create a launch folder:
+`mkdir launch`
+
+3. In the launch folder, create a file called display.launch:  
+`cd launch`  
+`subl display.launch`  
+
+3. Go to https://github.com/ros/urdf_tutorial/blob/master/launch/display.launch and copy the entire contents of the file into the display.launch file. 
+
+4. Then make the following adjustments:  
+
+_Change the textfile argument_
+`<param name="robot_description" textfile="/home/parallels/Harrold/catkin_ws/src/sim/harrold_description/urdf/harrold.urdf" />`
+
+_Change the args argument_
+`<node name="rviz" pkg="rviz" type="rviz" args="/home/parallels/Harrold/catkin_ws/src/sim/harrold_description/harrold.rviz" required="true" />`
+
+5. Type the following command:
+`roslaunch harrold_description display.launch model:="`rospack find harrold_description`/urdf/harrold.urd"`
