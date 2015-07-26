@@ -1,0 +1,5 @@
+Create a launch package in the harrold workspace and title the launch file harrold_supplement; Have that launch file launch a simple node that publishes "Hello!" to a topic called "HelloWorld!". Add that launch file to the turtlebot launch file and then try it to see if it works. That should begin to help to get odom up and running.(see http://answers.ros.org/question/38786/problem-adding-rosserial-node-to-turtlebot-bringup/ for help)
+
+Once that works, then we'll need to figure out a strategy for retrieving battery and imu data off the arduino. My first guess would be to set up a package with an arduino node to serial read arduino data and then send the data to the appropriate topics. According to http://answers.ros.org/question/12267/publishing-and-subscribing-gyro-msgs-in-a-turtlebot/ , you should be able to publish to imu/data. Check to see how that is done if need be.
+
+Another thing on the to-do list is the shutdown procedure. Right now, shutdown is not a thing and so the turtlebot remains in "full" mode. Need a way to 
